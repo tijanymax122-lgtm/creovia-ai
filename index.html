@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CREOVIA AI - Create smarter content, videos and marketing materials with AI.">
+<title>CREOVIA AI | Create Smarter</title>
+
+<style>
+:root {
+  --bg:#080b16;
+  --panel:#111629;
+  --purple:#805cff;
+  --blue:#39b8ff;
+  --white:#f7f7ff;
+  --muted:#9ba4bb;
+}
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+html {scroll-behavior:smooth}
+body {
+  font-family:Arial, sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  line-height:1.6;
+}
+a {text-decoration:none;color:inherit}
+.container {
+  width:90%;
+  max-width:1150px;
+  margin:auto;
+}
+header {
+  border-bottom:1px solid #242940;
+  position:sticky;
+  top:0;
+  background:rgba(8,11,22,.95);
+  backdrop-filter:blur(12px);
+  z-index:10;
+}
+nav {
+  min-height:75px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+.logo {
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:-1px;
+}
+.logo span {color:var(--purple)}
+.navlinks {
+  display:flex;
+  gap:25px;
+  color:var(--muted);
+  font-size:14px;
+}
+.navlinks a:hover {color:white}
+.btn {
+  border:0;
+  border-radius:9px;
+  padding:12px 20px;
+  font-weight:bold;
+  cursor:pointer;
+  display:inline-block;
+  transition:.2s;
+}
+.btn:hover {transform:translateY(-2px)}
+.primary {
+  color:white;
+  background:linear-gradient(120deg,#805cff,#416bff);
+}
+.secondary {
+  background:#20263d;
+  color:white;
+  border:1px solid #343b56;
+}
+.hero {
+  text-align:center;
+  padding:105px 0 85px;
+  background:
+  radial-gradient(ellipse at 50% 0%,#30215b 0%,transparent 60%);
+}
+.tag {
+  display:inline-block;
+  padding:7px 15px;
+  border:1px solid #514184;
+  color:#c8b8ff;
+  background:#17132b;
+  border-radius:30px;
+  font-size:13px;
+  margin-bottom:25px;
+}
+.hero h1 {
+  font-size:clamp(38px,7vw,72px);
+  line-height:1.1;
+  font-weight:900;
+  letter-spacing:-2px;
+}
+.gradient {
+  background:linear-gradient(90deg,#a98cff,#48c8ff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.hero p {
+  max-width:650px;
+  margin:25px auto;
+  color:var(--muted);
+  font-size:17px;
+}
+.hero-buttons {
+  display:flex;
+  justify-content:center;
+  gap:13px;
+  flex-wrap:wrap;
+}
+.hero-buttons .btn {padding:15px 25px}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:65px;
+}
+.stat {
+  padding:20px;
+  background:#111629;
+  border:1px solid #242b43;
+  border-radius:12px;
+}
+.stat strong {
+  display:block;
+  font-size:27px;
+  color:#a78bff;
+}
+.stat span {color:var(--muted);font-size:13px}
+section {padding:75px 0}
+.section-title {
+  text-align:center;
+  margin-bottom:40px;
+}
+.section-title h2 {font-size:34px}
+.section-title p {color:var(--muted);margin-top:10px}
+.tools-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.tool {
+  background:var(--panel);
+  border:1px solid #252c45;
+  border-radius:15px;
+  padding:25px;
+  transition:.2s;
+}
+.tool:hover {
+  transform:translateY(-5px);
+  border-color:#805cff;
+}
+.tool-icon {font-size:30px;margin-bottom:12px}
+.tool h3 {margin-bottom:8px}
+.tool p {color:var(--muted);font-size:14px}
+.generator {
+  max-width:750px;
+  margin:auto;
+  padding:30px;
+  background:var(--panel);
+  border:1px solid #303751;
+  border-radius:18px;
+}
+label {
+  display:block;
+  margin:18px 0 8px;
+  font-size:14px;
+  font-weight:bold;
+}
+input,select,textarea {
+  width:100%;
+  padding:14px;
+  background:#090e1c;
+  color:white;
+  border:1px solid #343c57;
+  border-radius:9px;
+  outline:none;
+  font:inherit;
+}
+input:focus,textarea:focus,select:focus {
+  border-color:var(--purple);
+}
+textarea {
+  min-height:100px;
+  resize:vertical;
+}
+.generator .btn {margin-top:18px;width:100%}
+.output {
+  display:none;
+  margin-top:22px;
+  padding:20px;
+  border-radius:10px;
+  background:#090e1c;
+  border:1px solid #41476a;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.output p {color:#e4e6f5}
+.output button {margin-top:15px}
+.features {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.feature {
+  padding:25px;
+  border:1px solid #252c45;
+  border-radius:13px;
+  background:#111629;
+}
+.feature h3 {margin-bottom:10px}
+.feature p {color:var(--muted);font-size:14px}
+.cta {
+  text-align:center;
+  background:linear-gradient(120deg,#21194b,#101c3a);
+  padding:55px 25px;
+  border-radius:20px;
+  border:1px solid #3c376d;
+}
+.cta p {color:var(--muted);margin:12px 0 22px}
+footer {
+  border-top:1px solid #252c45;
+  padding:30px 0;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+}
+@media(max-width:750px) {
+  .navlinks {display:none}
+  .tools-grid,.features {grid-template-columns:1fr}
+  .stats {grid-template-columns:1fr}
+  .hero {padding:75px 0 55px}
+  .section-title h2 {font-size:28px}
+  .generator {padding:20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+<nav>
+<a href="#" class="logo">CREOVIA<span> AI</span></a>
+<div class="navlinks">
+<a href="#tools">Tools</a>
+<a href="#generator">Try AI</a>
+<a href="#features">Features</a>
+</div>
+<a href="#generator" class="btn primary">Get Started</a>
+</nav>
+</div>
+</header>
+
+<main>
+
+<div class="hero">
+<div class="container">
+<div class="tag">✦ YOUR CREATIVE AI WORKSPACE</div>
+
+<h1>
+Create Smarter.<br>
+<span class="gradient">Grow Faster.</span>
+</h1>
+
+<p>
+Transform your ideas into powerful content.
+Create social media posts, video scripts and
+marketing materials with CREOVIA AI.
+</p>
+
+<div class="hero-buttons">
+<a href="#generator" class="btn primary">Start Creating →</a>
+<a href="#tools" class="btn secondary">Explore Tools</a>
+</div>
+
+<div class="stats">
+<div class="stat">
+<strong>AI</strong>
+<span>Creative Tools</span>
+</div>
+<div class="stat">
+<strong>24/7</strong>
+<span>Available Anytime</span>
+</div>
+<div class="stat">
+<strong>Global</strong>
+<span>Built for Creators</span>
+</div>
+</div>
+</div>
+</div>
+
+<section id="tools">
+<div class="container">
+<div class="section-title">
+<h2>Powerful AI Tools</h2>
+<p>Everything you need to create better content.</p>
+</div>
+
+<div class="tools-grid">
+<div class="tool">
+<div class="tool-icon">✍️</div>
+<h3>Social Media Posts</h3>
+<p>Create engaging captions and social media content.</p>
+</div>
+<div class="tool">
+<div class="tool-icon">🎬</div>
+<h3>Video Scripts</h3>
+<p>Generate creative scripts for YouTube and TikTok.</p>
+</div>
+<div class="tool">
+<div class="tool-icon">🛍️</div>
+<h3>Product Descriptions</h3>
+<p>Write attractive descriptions for your products.</p>
+</div>
+<div class="tool">
+<div class="tool-icon">#️⃣</div>
+<h3>Hashtag Generator</h3>
+<p>Discover relevant hashtags for your content.</p>
+</div>
+<div class="tool">
+<div class="tool-icon">💡</div>
+<h3>Business Name Ideas</h3>
+<p>Find creative names for your next business.</p>
+</div>
+<div class="tool">
+<div class="tool-icon">📚</div>
+<h3>Ebook Ideas</h3>
+<p>Discover topics and outlines for digital books.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="generator">
+<div class="container">
+<div class="section-title">
+<h2>Try Our Content Creator</h2>
+<p>Turn your idea into a creative draft.</p>
+</div>
+
+<div class="generator">
+<label for="toolType">Choose your tool</label>
+<select id="toolType">
+<option value="post">Social Media Post</option>
+<option value="video">Video Script</option>
+<option value="product">Product Description</option>
+<option value="hashtags">Hashtags</option>
+<option value="business">Business Name Ideas</option>
+<option value="ebook">Ebook Ideas</option>
+</select>
+
+<label for="topic">What is your topic?</label>
+<textarea id="topic" placeholder="Example: A new coffee shop, fitness tips, digital marketing..."></textarea>
+
+<label for="tone">Choose your style</label>
+<select id="tone">
+<option>Professional</option>
+<option>Creative</option>
+<option>Friendly</option>
+<option>Persuasive</option>
+</select>
+
+<button class="btn primary" onclick="generateContent()">
+Generate Content ✨
+</button>
+
+<div class="output" id="output">
+<p id="result"></p>
+<button class="btn secondary" onclick="copyResult()">Copy Result</button>
+</div>
+
+<p style="color:#929bb2;font-size:12px;margin-top:15px">
+Demo version: generated drafts use built-in templates, not a live AI model yet.
+</p>
+</div>
+</div>
+</section>
+
+<section id="features">
+<div class="container">
+<div class="section-title">
+<h2>Why CREOVIA AI?</h2>
+<p>Designed to make content creation easier.</p>
+</div>
+
+<div class="features">
+<div class="feature">
+<h3>⚡ Simple Experience</h3>
+<p>An easy interface designed for creators and businesses.</p>
+</div>
+<div class="feature">
+<h3>🌍 Global Access</h3>
+<p>Content tools designed for an international audience.</p>
+</div>
+<div class="feature">
+<h3>🚀 More Productivity</h3>
+<p>Save time organizing your ideas and creating drafts.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="cta">
+<h2>Ready to Create Something Amazing?</h2>
+<p>Bring your ideas to life with CREOVIA AI.</p>
+<a href="#generator" class="btn primary">Start Creating Now →</a>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+<p>© 2026 CREOVIA AI. All rights reserved.</p>
+<p>Built for creators around the world.</p>
+</div>
+</footer>
+
+<script>
+function generateContent() {
+ const topic = document.getElementById("topic").value.trim();
+ const type = document.getElementById("toolType").value;
+ const tone = document.getElementById("tone").value;
+ const output = document.getElementById("output");
+ const result = document.getElementById("result");
+
+ if (!topic) {
+   alert("Please enter your topic first.");
+   return;
+ }
+
+ let text = "";
+
+ if (type === "post") {
+   text = `✨ Discover something amazing!\n\n${topic}\n\nTurn your ideas into action and make every moment count.\n\nWhat do you think? Share your thoughts below!\n\n#Creativity #Inspiration #${topic.replace(/\s+/g,"")}`;
+ }
+ else if (type === "video") {
+   text = `VIDEO SCRIPT\n\nTopic: ${topic}\nStyle: ${tone}\n\nHOOK:\nHave you ever wondered about ${topic}?\n\nMAIN SCENE:\nIntroduce the idea and explain why it matters. Give three interesting points about ${topic}.\n\nENDING:\nWhat is your favorite part? Share your thoughts and follow for more!`;
+ }
+ else if (type === "product") {
+   text = `Discover ${topic}!\n\nDesigned to bring value and convenience to your everyday life.\n\nWhy choose it?\n• Practical and useful.\n• Designed with quality in mind.\n• A great choice for your needs.\n\nExplore more and discover the difference.`;
+ }
+ else if (type === "hashtags") {
+   text = `#${topic.replace(/\s+/g,"")}\n#Trending\n#CreativeIdeas\n#Inspiration\n#ContentCreator\n#DigitalMarketing\n#ExploreMore\n#SocialMedia`;
+ }
+ else if (type === "business") {
+   text = `BUSINESS NAME IDEAS\n\n1. Nova ${topic}\n2. Smart ${topic}\n3. Prime ${topic}\n4. Bright ${topic}\n5. Future ${topic}\n6. Vision ${topic}\n7. Elite ${topic}\n\nCheck availability before choosing a business name.`;
+ }
+ else if (type === "ebook") {
+   text = `EBOOK CONCEPT\n\nTopic: ${topic}\n\nSuggested title:\nThe Complete Guide to ${topic}\n\nCHAPTERS:\n1. Introduction to ${topic}\n2. Essential principles\n3. Practical strategies\n4. Common mistakes\n5. Advanced ideas\n6. Action plan\n7. Conclusion`;
+ }
+
+ result.textContent = text;
+ output.style.display = "block";
+ output.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function copyResult() {
+ const text = document.getElementById("result").textContent;
+ if (navigator.clipboard && window.isSecureContext) {
+   navigator.clipboard.writeText(text)
+   .then(()=>alert("Copied successfully!"))
+   .catch(()=>alert("Please select and copy the text manually."));
+ } else {
+   alert("Please select and copy the text manually.");
+ }
+}
+</script>
+
+</body>
+</html>
