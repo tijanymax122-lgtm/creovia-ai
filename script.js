@@ -1,39 +1,58 @@
 
-document.addEventListener("DOMContentLoaded", function () {
+const toolTypes = [
+  "post",
+  "video",
+  "product",
+  "hashtags",
+  "business",
+  "ebook"
+];
 
-  const form = document.getElementById("contentForm");
-  const topicInput = document.getElementById("topic");
-  const toolType = document.getElementById("toolType");
-  const toneInput = document.getElementById("tone");
-  const output = document.getElementById("output");
-  const result = document.getElementById("result");
-  const copyBtn = document.getElementById("copyBtn");
-  const clearBtn = document.getElementById("clearBtn");
-  const status = document.getElementById("status");
-  const generateBtn = document.getElementById("generateBtn");
+const $ = (id) => document.getElementById(id);
 
-  if (!form || !topicInput || !toolType || !result) {
-    console.error("CREOVIA AI: Required HTML elements are missing.");
+function generateContent() {
+  const topic = $("topic").value.trim();
+  const type = $("toolType").value;
+  const tone = $("tone").value;
+  const output = $("output");
+  const result = $("result");
+
+  if (!topic) {
+    alert("Please enter your topic first.");
+    $("topic").focus();
     return;
   }
 
-  function generateContent(topic, type, tone) {
+  const openings = {
+    Professional: "Discover a smarter way to explore",
+    Creative: "Imagine something extraordinary:",
+    Friendly: "Let's talk about",
+    Persuasive: "Don't miss the opportunity to discover"
+  };
 
-    switch (type) {
+  const opening = openings[tone] || openings.Professional;
+  let content = "";
 
-      case "post":
-        return `✨ Discover something amazing!
+  switch (type) {
+    case "post":
+      content =
+`${opening} ${topic}!
 
-${topic}
+${topic} can open new opportunities and inspire fresh ideas.
 
-Turn your ideas into action and make every moment count.
+What makes it interesting?
+• Discover something new.
+• Explore useful possibilities.
+• Take your next step today.
 
-What do you think? Share your thoughts below!
+Share your thoughts in the comments!
 
-#Creativity #Inspiration #${topic.replace(/\s+/g, "")}`;
+#${topic.replace(/\s+/g, "")} #Creativity #Inspiration`;
+      break;
 
-      case "video":
-        return `VIDEO SCRIPT
+    case "video":
+      content =
+`VIDEO SCRIPT
 
 Topic: ${topic}
 Style: ${tone}
@@ -42,164 +61,176 @@ HOOK:
 Have you ever wondered about ${topic}?
 
 SCENE 1:
-Introduce the topic with an interesting opening.
+Introduce ${topic} with an interesting opening.
 
 SCENE 2:
-Explain three important points about ${topic}.
+Explain three important points:
+1. What makes it interesting?
+2. Why should people care?
+3. What can viewers learn?
 
 SCENE 3:
-Give the audience a useful tip or example.
+Give a practical example related to ${topic}.
 
 ENDING:
-What do you think? Share your thoughts and follow for more!`;
+What do you think?
+Follow for more useful content!`;
+      break;
 
-      case "product":
-        return `PRODUCT DESCRIPTION
+    case "product":
+      content =
+`PRODUCT DESCRIPTION
 
-Discover ${topic}!
+Introducing ${topic}!
 
-Designed to bring value and convenience to your everyday life.
+${opening} ${topic}.
+
+KEY FEATURES:
+• Highlight its main features.
+• Explain its practical benefits.
+• Describe what makes it different.
 
 WHY CHOOSE IT?
+Give your customers clear reasons to consider ${topic}.
 
-• Practical and useful.
-• Designed with quality in mind.
-• A great choice for your needs.
+CALL TO ACTION:
+Discover more and make your next choice today!`;
+      break;
 
-Explore more and discover the difference!`;
-
-      case "hashtags":
-        return `HASHTAGS FOR ${topic}
+    case "hashtags":
+      content =
+`HASHTAG IDEAS
 
 #${topic.replace(/\s+/g, "")}
+#${topic.replace(/\s+/g, "")}Tips
 #Trending
+#Explore
 #CreativeIdeas
-#Inspiration
-#ContentCreator
-#DigitalMarketing
-#ExploreMore
+#DigitalContent
 #SocialMedia
-#NewIdeas`;
+#ContentCreator
+#Inspiration
+#DiscoverMore`;
+      break;
 
-      case "business":
-        return `BUSINESS NAME IDEAS
+    case "business":
+      content =
+`BUSINESS NAME IDEAS
+
+Topic: ${topic}
 
 1. Nova ${topic}
-2. Smart ${topic}
-3. Prime ${topic}
-4. Bright ${topic}
-5. Future ${topic}
-6. Vision ${topic}
-7. Elite ${topic}
+2. Prime ${topic}
+3. Vision ${topic}
+4. Smart ${topic}
+5. Next ${topic}
+6. Elite ${topic}
+7. Future ${topic}
 8. Creative ${topic}
+9. Bright ${topic}
+10. Infinity ${topic}
 
-Remember to check name availability before choosing.`;
+Choose a name that is easy to remember.
+Check availability before using it.`;
+      break;
 
-      case "ebook":
-        return `EBOOK CONCEPT
+    case "ebook":
+      content =
+`EBOOK CONCEPT
 
 Topic: ${topic}
 
 SUGGESTED TITLE:
 The Complete Guide to ${topic}
 
-CHAPTERS:
+BOOK OUTLINE:
 
-1. Introduction to ${topic}
-2. Essential Principles
-3. Practical Strategies
-4. Common Mistakes
-5. Advanced Ideas
-6. Real-World Applications
-7. Action Plan
-8. Conclusion`;
+Chapter 1: Introduction to ${topic}
+Chapter 2: Essential Principles
+Chapter 3: Important Skills
+Chapter 4: Practical Strategies
+Chapter 5: Common Mistakes
+Chapter 6: Real-World Applications
+Chapter 7: Your Action Plan
 
-      default:
-        return "Please choose a valid content tool.";
-    }
+CONCLUSION:
+Key lessons and next steps.
+
+TARGET:
+Readers interested in learning about ${topic}.`;
+      break;
+
+    default:
+      alert("Please select a valid tool.");
+      return;
   }
 
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
+  result.textContent = content;
+  output.style.display = "block";
+  output.scrollIntoView({
+    behavior: "smooth",
+    block: "nearest"
+  });
+}
 
-    const topic = topicInput.value.trim();
-    const type = toolType.value;
-    const tone = toneInput.value;
+// Make functions available to the HTML buttons
+window.generateContent = generateContent;
 
-    if (!topic) {
-      status.textContent = "Please enter a topic first.";
-      topicInput.focus();
-      return;
-    }
+window.copyResult = async function () {
+  const result = $("result");
+  const text = result.textContent;
 
-    generateBtn.disabled = true;
-    generateBtn.textContent = "Generating...";
+  if (!text) {
+    alert("There is no content to copy.");
+    return;
+  }
 
-    try {
-      const generatedText = generateContent(topic, type, tone);
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("Copied successfully!");
+  } catch (error) {
+    const area = document.createElement("textarea");
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
 
-      result.textContent = generatedText;
-      output.style.display = "block";
-      status.textContent = "Your content is ready!";
+    const copied = document.execCommand("copy");
+    area.remove();
 
-      output.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest"
-      });
+    alert(
+      copied
+        ? "Copied successfully!"
+        : "Please select and copy the text manually."
+    );
+  }
+};
 
-    } catch (error) {
-      console.error(error);
-      status.textContent = "Something went wrong. Please try again.";
-    } finally {
-      generateBtn.disabled = false;
-      generateBtn.textContent = "Generate Content ✨";
+// Make all six tool cards clickable
+document.querySelectorAll(".tool").forEach((card, index) => {
+  card.style.cursor = "pointer";
+  card.setAttribute("role", "button");
+  card.setAttribute("tabindex", "0");
+
+  function selectTool() {
+    const selector = $("toolType");
+    if (!selector || !toolTypes[index]) return;
+
+    selector.value = toolTypes[index];
+
+    $("generator").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+    $("topic").focus({ preventScroll: true });
+  }
+
+  card.addEventListener("click", selectTool);
+
+  card.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      selectTool();
     }
   });
-
-  copyBtn.addEventListener("click", async function () {
-
-    const text = result.textContent.trim();
-
-    if (!text) {
-      status.textContent = "There is no content to copy.";
-      return;
-    }
-
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-      } else {
-        const temporary = document.createElement("textarea");
-        temporary.value = text;
-        temporary.style.position = "fixed";
-        temporary.style.opacity = "0";
-        document.body.appendChild(temporary);
-        temporary.select();
-
-        const copied = document.execCommand("copy");
-        temporary.remove();
-
-        if (!copied) {
-          throw new Error("Copy failed");
-        }
-      }
-
-      status.textContent = "Copied successfully!";
-
-    } catch (error) {
-      console.error(error);
-      status.textContent = "Copy failed. Please select the text manually.";
-    }
-  });
-
-  clearBtn.addEventListener("click", function () {
-    result.textContent = "";
-    topicInput.value = "";
-    output.style.display = "none";
-    status.textContent = "";
-    topicInput.focus();
-  });
-
-  console.log("CREOVIA AI loaded successfully.");
-
 });
